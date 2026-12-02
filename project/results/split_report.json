@@ -1,0 +1,57 @@
+{
+  "train": {
+    "participants": [
+      "PP12",
+      "PP13",
+      "PP14",
+      "PP15",
+      "PP16",
+      "PP18",
+      "PP20",
+      "PP21",
+      "PP22",
+      "PP23",
+      "PP25",
+      "PP3",
+      "PP5",
+      "PP7",
+      "PP9"
+    ],
+    "rows": 1605,
+    "blocks": 45,
+    "class_counts": {
+      "High": 833,
+      "Low": 772
+    }
+  },
+  "validation": {
+    "participants": [
+      "PP10",
+      "PP11",
+      "PP19",
+      "PP4",
+      "PP6"
+    ],
+    "rows": 528,
+    "blocks": 15,
+    "class_counts": {
+      "Low": 277,
+      "High": 251
+    }
+  },
+  "test": {
+    "participants": [
+      "PP1",
+      "PP17",
+      "PP2",
+      "PP24",
+      "PP8"
+    ],
+    "rows": 534,
+    "blocks": 15,
+    "class_counts": {
+      "Low": 288,
+      "High": 246
+    }
+  }
+}

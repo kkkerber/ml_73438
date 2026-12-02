@@ -1,0 +1,10 @@
+{
+  "repeat_command": ".venv/bin/python project/src/main.py --output /private/tmp/workload-milestone-repeat",
+  "bitwise_identical_model_weights": true,
+  "identical_training_history": true,
+  "identical_processed_dataset_hash": true,
+  "identical_split_labels_and_quality_metrics": true,
+  "selected_epoch": 8,
+  "timing_compared": false,
+  "note": "Independent fresh-process training on the same host and package versions; latency is deliberately allowed to vary."
+}

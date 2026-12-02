@@ -1,0 +1,27 @@
+{
+  "features": [
+    "HR",
+    "RMSSD",
+    "SCL",
+    "SnMouseAct",
+    "SnLeftClicked",
+    "SnRightClicked",
+    "SnDoubleClicked",
+    "SnWheel",
+    "SnDragged",
+    "SnMouseDistance",
+    "SnKeyStrokes",
+    "SnChars",
+    "SnSpecialKeys",
+    "SnDirectionKeys",
+    "SnErrorKeys",
+    "SnShortcutKeys",
+    "SnSpaces"
+  ],
+  "class_names": [
+    "Low",
+    "High"
+  ],
+  "units": "Source feature units retained; do not assume clinical units for SCL or mouse distance",
+  "missing_values": "CSV NaN/empty allowed; raw-source sentinels must first be canonicalized by ingestion"
+}

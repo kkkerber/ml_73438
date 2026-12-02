@@ -1,0 +1,27 @@
+{
+  "python": "3.11.8",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": "arm",
+  "device": "cpu",
+  "threads": 1,
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.5.0",
+    "scipy": "1.13.1",
+    "torch": "2.3.1",
+    "PyYAML": "6.0.3",
+    "joblib": "1.4.2",
+    "matplotlib": "3.9.0"
+  },
+  "source_code_sha256": {
+    "__init__.py": "252108e105ddab65a70356ef383b6d710b68ecfd414f2a82fec5ce38c635fab6",
+    "dataset.py": "ea57f1a78ba677d9e92bf048a5aad2b5867788fad45ce7a64b0e2b0d74466e75",
+    "ingestion.py": "e093a7c64a872efe43391a1deca1d7d8d72a7cf9e10ad6b74c3982bb98c3c7b2",
+    "main.py": "9b2492d896026defbe369409be0c93348e66adfe8cbede33b401b66a37cd7dea",
+    "model.py": "469605876f2b93beac00d21627287b2a97203b3ff43d3ea6c77d119fdf3951bc",
+    "predict.py": "09e8f34d347ead5474d11bc72caeb8d08b48922dfaaae485d5b9b05dacf536fc",
+    "preprocessing.py": "b6985d9f54467a2b7f6876baea82dab5348b80fd95c579a08806f5bbe2de99ca",
+    "verify.py": "63db5ea05fbcc6190c3d1c799ef43c9b7adc47bf6270737e7cd7ba1c03c32667"
+  }
+}

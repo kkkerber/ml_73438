@@ -1,0 +1,13 @@
+{
+  "source_checksums_verified": true,
+  "raw_audit_reproduced": true,
+  "split_and_labels_reproduced": true,
+  "participant_overlap": 0,
+  "preprocessor_train_only_medians_verified": true,
+  "processed_hash_verified": true,
+  "serialized_model_metrics_reproduced": true,
+  "batch_prediction_verified": true,
+  "max_prediction_serialization_difference": 2.9790496847148518e-08,
+  "work_blocks": 75,
+  "feature_count": 17
+}

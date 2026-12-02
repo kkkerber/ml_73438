@@ -1,0 +1,47 @@
+{
+  "source": "MentalEffort (RSME) in the official block questionnaires",
+  "rule": "High iff MentalEffort >= median of TRAINING block ratings; Low otherwise",
+  "threshold_source_units": 5.8,
+  "threshold_fit_blocks": 45,
+  "fit_participants": [
+    "PP12",
+    "PP13",
+    "PP14",
+    "PP15",
+    "PP16",
+    "PP18",
+    "PP20",
+    "PP21",
+    "PP22",
+    "PP23",
+    "PP25",
+    "PP3",
+    "PP5",
+    "PP7",
+    "PP9"
+  ],
+  "ties": "High",
+  "label_granularity": "one self-report per participant/work block",
+  "not_used_as_inputs": [
+    "participant_id",
+    "block",
+    "condition",
+    "timestamp",
+    "MentalEffort",
+    "MentalDemand",
+    "PhysicalDemand",
+    "TemporalDemand",
+    "Effort",
+    "Performance",
+    "Frustration",
+    "nasa_tlx_unweighted"
+  ],
+  "nasa_audit": {
+    "role": "descriptive only; does not choose labels or model settings",
+    "score": "unweighted mean of six raw subscales; Performance is Good->Poor",
+    "training_block_median": 4.616666666666667,
+    "all_block_label_agreement": 0.68,
+    "all_block_spearman_with_rsme": 0.39300314498177946
+  },
+  "limitation": "Relative binary workload proxy, not a validated clinical cutoff or minute-level ground truth"
+}

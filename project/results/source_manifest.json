@@ -1,0 +1,86 @@
+{
+  "dataset": "SWELL-KW",
+  "doi": "10.17026/DANS-X55-69ZP",
+  "version": "4.1",
+  "license": {
+    "name": "CC-BY-NC-SA-4.0",
+    "uri": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+    "iconUri": "https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"
+  },
+  "files": [
+    {
+      "file_id": 189419,
+      "filename": "computer.csv",
+      "source_filename": "A - Computer interaction features (Ulog - All Features per minute)-Sheet_1.csv",
+      "directory": "3 - Feature dataset/per sensor",
+      "url": "https://ssh.datastations.nl/api/access/datafile/189419",
+      "stored_sha1": "2faba3261a90567f30c5120efd37cc19d56de62a",
+      "stored_bytes": 256466,
+      "download_sha256": "b9799737fc6d86b40776079e0c755465ba8ce5b3d1796010954805fd7ba09f44",
+      "download_bytes": 256466,
+      "verified_sha256": "b9799737fc6d86b40776079e0c755465ba8ce5b3d1796010954805fd7ba09f44"
+    },
+    {
+      "file_id": 189473,
+      "filename": "physiology.csv",
+      "source_filename": "D - Physiology features (HR_HRV_SCL - final).csv",
+      "directory": "3 - Feature dataset/per sensor",
+      "url": "https://ssh.datastations.nl/api/access/datafile/189473",
+      "stored_sha1": "c027c3f25891871873d0e782cefc042b0e225f5c",
+      "stored_bytes": 165687,
+      "download_sha256": "d6c807a089d1ab778150186dd5a37c74abc4367087125805b39f1d02dd6757d1",
+      "download_bytes": 165687,
+      "verified_sha256": "d6c807a089d1ab778150186dd5a37c74abc4367087125805b39f1d02dd6757d1"
+    },
+    {
+      "file_id": 172099,
+      "filename": "manual.docx",
+      "source_filename": "Manual KW Dataset .docx",
+      "directory": "",
+      "url": "https://ssh.datastations.nl/api/access/datafile/172099",
+      "stored_sha1": "2a0d380c679b1619be4b355db11f345c4b3878f1",
+      "stored_bytes": 89540,
+      "download_sha256": "294a690ac7b63b7661c271bbcc1a3f1bcdc146196257a91f02a06bc22cce98e0",
+      "download_bytes": 89540,
+      "verified_sha256": "294a690ac7b63b7661c271bbcc1a3f1bcdc146196257a91f02a06bc22cce98e0"
+    },
+    {
+      "file_id": 189455,
+      "filename": "questionnaire.pdf",
+      "source_filename": "Questionnaire Blok.pdf",
+      "directory": "",
+      "url": "https://ssh.datastations.nl/api/access/datafile/189455",
+      "stored_sha1": "2e2753d575a7d12d2707e5b93bc37046afe6aa4a",
+      "stored_bytes": 692823,
+      "download_sha256": "c4f8c99b8d4add817779254f64538b10d037822c55a4459a5bc7ecdc5e0d0706",
+      "download_bytes": 692823,
+      "verified_sha256": "c4f8c99b8d4add817779254f64538b10d037822c55a4459a5bc7ecdc5e0d0706"
+    },
+    {
+      "file_id": 170775,
+      "filename": "questionnaires.tsv",
+      "source_filename": "Questionnaire Blok Results_final - performance added.tab",
+      "directory": "0 - Raw data/0 - Subjective experience - questionnaire data",
+      "url": "https://ssh.datastations.nl/api/access/datafile/170775",
+      "stored_sha1": "f6401f69c67451a97d3eb93dd35753686e9526b4",
+      "stored_bytes": 22193,
+      "download_sha256": "2607829ee7043fe23f3381e122776b217d0ac54f9529b27ed3f32476fda5ec56",
+      "download_bytes": 22698,
+      "transport_note": "Dataverse tabular export bytes differ from stored TAB metadata; verify the pinned downloaded SHA256, not stored SHA1.",
+      "verified_sha256": "2607829ee7043fe23f3381e122776b217d0ac54f9529b27ed3f32476fda5ec56"
+    },
+    {
+      "file_id": 171769,
+      "filename": "overview.tsv",
+      "source_filename": "SWELL-KW - overview available data.tab",
+      "directory": "",
+      "url": "https://ssh.datastations.nl/api/access/datafile/171769",
+      "stored_sha1": "370886da9dafbbf459585da5511acc3f50d90c3f",
+      "stored_bytes": 5253,
+      "download_sha256": "0fd05a806288a994c829b080e94427f317631cec30985d4d60cefa5e6a1db0a7",
+      "download_bytes": 5425,
+      "transport_note": "Dataverse tabular export bytes differ from stored TAB metadata; verify the pinned downloaded SHA256, not stored SHA1.",
+      "verified_sha256": "0fd05a806288a994c829b080e94427f317631cec30985d4d60cefa5e6a1db0a7"
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "project": "Lightweight Multimodal Cognitive Workload Estimation Using Neural Networks",
+  "milestone": "data pipeline and trained FP32 neural baseline",
+  "dataset": {
+    "name": "SWELL-KW",
+    "doi": "10.17026/DANS-X55-69ZP",
+    "version": "4.1",
+    "rows": 2667,
+    "participants": 25,
+    "features": 17,
+    "work_blocks": 75
+  },
+  "seed": 42,
+  "split": {
+    "train": {
+      "participants": [
+        "PP12",
+        "PP13",
+        "PP14",
+        "PP15",
+        "PP16",
+        "PP18",
+        "PP20",
+        "PP21",
+        "PP22",
+        "PP23",
+        "PP25",
+        "PP3",
+        "PP5",
+        "PP7",
+        "PP9"
+      ],
+      "rows": 1605,
+      "blocks": 45,
+      "class_counts": {
+        "High": 833,
+        "Low": 772
+      }
+    },
+    "validation": {
+      "participants": [
+        "PP10",
+        "PP11",
+        "PP19",
+        "PP4",
+        "PP6"
+      ],
+      "rows": 528,
+      "blocks": 15,
+      "class_counts": {
+        "Low": 277,
+        "High": 251
+      }
+    },
+    "test": {
+      "participants": [
+        "PP1",
+        "PP17",
+        "PP2",
+        "PP24",
+        "PP8"
+      ],
+      "rows": 534,
+      "blocks": 15,
+      "class_counts": {
+        "Low": 288,
+        "High": 246
+      }
+    }
+  },
+  "label": {
+    "source": "MentalEffort (RSME) in the official block questionnaires",
+    "rule": "High iff MentalEffort >= median of TRAINING block ratings; Low otherwise",
+    "threshold_source_units": 5.8,
+    "threshold_fit_blocks": 45,
+    "fit_participants": [
+      "PP12",
+      "PP13",
+      "PP14",
+      "PP15",
+      "PP16",
+      "PP18",
+      "PP20",
+      "PP21",
+      "PP22",
+      "PP23",
+      "PP25",
+      "PP3",
+      "PP5",
+      "PP7",
+      "PP9"
+    ],
+    "ties": "High",
+    "label_granularity": "one self-report per participant/work block",
+    "not_used_as_inputs": [
+      "participant_id",
+      "block",
+      "condition",
+      "timestamp",
+      "MentalEffort",
+      "MentalDemand",
+      "PhysicalDemand",
+      "TemporalDemand",
+      "Effort",
+      "Performance",
+      "Frustration",
+      "nasa_tlx_unweighted"
+    ],
+    "nasa_audit": {
+      "role": "descriptive only; does not choose labels or model settings",
+      "score": "unweighted mean of six raw subscales; Performance is Good->Poor",
+      "training_block_median": 4.616666666666667,
+      "all_block_label_agreement": 0.68,
+      "all_block_spearman_with_rsme": 0.39300314498177946
+    },
+    "limitation": "Relative binary workload proxy, not a validated clinical cutoff or minute-level ground truth"
+  },
+  "model": {
+    "type": "MLP",
+    "architecture": [
+      17,
+      32,
+      16,
+      2
+    ],
+    "precision": "FP32",
+    "parameters": 1138,
+    "selected_epoch": 8,
+    "epochs_executed": 28,
+    "selection": "highest validation macro-F1, lower validation log-loss breaks ties",
+    "decision_threshold": 0.5,
+    "probabilities": "softmax estimates, uncalibrated; not percent brain utilization"
+  },
+  "quantization": {
+    "status": "not performed at this baseline milestone",
+    "f1_decrease": null
+  },
+  "train": {
+    "rows": 1605,
+    "accuracy": 0.670404984423676,
+    "macro_f1": 0.6688495178291096,
+    "confusion_matrix": [
+      [
+        483,
+        289
+      ],
+      [
+        240,
+        593
+      ]
+    ],
+    "confusion_matrix_order": [
+      "Low",
+      "High"
+    ],
+    "classification_report": {
+      "Low": {
+        "precision": 0.6680497925311203,
+        "recall": 0.6256476683937824,
+        "f1-score": 0.6461538461538462,
+        "support": 772.0
+      },
+      "High": {
+        "precision": 0.6723356009070295,
+        "recall": 0.7118847539015606,
+        "f1-score": 0.6915451895043732,
+        "support": 833.0
+      },
+      "accuracy": 0.670404984423676,
+      "macro avg": {
+        "precision": 0.6701926967190749,
+        "recall": 0.6687662111476715,
+        "f1-score": 0.6688495178291096,
+        "support": 1605.0
+      },
+      "weighted avg": {
+        "precision": 0.6702741404296451,
+        "recall": 0.670404984423676,
+        "f1-score": 0.6697120947588238,
+        "support": 1605.0
+      }
+    },
+    "roc_auc": 0.7355693572765893,
+    "brier_score": 0.21221249281520588,
+    "log_loss": 0.6134184286414952
+  },
+  "validation": {
+    "rows": 528,
+    "accuracy": 0.696969696969697,
+    "macro_f1": 0.6924510717614165,
+    "confusion_matrix": [
+      [
+        216,
+        61
+      ],
+      [
+        99,
+        152
+      ]
+    ],
+    "confusion_matrix_order": [
+      "Low",
+      "High"
+    ],
+    "classification_report": {
+      "Low": {
+        "precision": 0.6857142857142857,
+        "recall": 0.779783393501805,
+        "f1-score": 0.7297297297297297,
+        "support": 277.0
+      },
+      "High": {
+        "precision": 0.7136150234741784,
+        "recall": 0.6055776892430279,
+        "f1-score": 0.6551724137931034,
+        "support": 251.0
+      },
+      "accuracy": 0.696969696969697,
+      "macro avg": {
+        "precision": 0.699664654594232,
+        "recall": 0.6926805413724164,
+        "f1-score": 0.6924510717614165,
+        "support": 528.0
+      },
+      "weighted avg": {
+        "precision": 0.6989777046115074,
+        "recall": 0.696969696969697,
+        "f1-score": 0.6942867632522804,
+        "support": 528.0
+      }
+    },
+    "roc_auc": 0.7676586074474665,
+    "brier_score": 0.20519714661503582,
+    "log_loss": 0.5974285988189691
+  },
+  "test": {
+    "rows": 534,
+    "accuracy": 0.4887640449438202,
+    "macro_f1": 0.46737935091174143,
+    "confusion_matrix": [
+      [
+        184,
+        104
+      ],
+      [
+        169,
+        77
+      ]
+    ],
+    "confusion_matrix_order": [
+      "Low",
+      "High"
+    ],
+    "classification_report": {
+      "Low": {
+        "precision": 0.5212464589235127,
+        "recall": 0.6388888888888888,
+        "f1-score": 0.5741029641185648,
+        "support": 288.0
+      },
+      "High": {
+        "precision": 0.425414364640884,
+        "recall": 0.3130081300813008,
+        "f1-score": 0.36065573770491804,
+        "support": 246.0
+      },
+      "accuracy": 0.4887640449438202,
+      "macro avg": {
+        "precision": 0.47333041178219837,
+        "recall": 0.4759485094850948,
+        "f1-score": 0.46737935091174143,
+        "support": 534.0
+      },
+      "weighted avg": {
+        "precision": 0.4770990896472456,
+        "recall": 0.4887640449438202,
+        "f1-score": 0.47577334296171625,
+        "support": 534.0
+      }
+    },
+    "roc_auc": 0.4164972899728997,
+    "brier_score": 0.28713438361468685,
+    "log_loss": 0.7822025864205627,
+    "participant_mean_macro_f1": 0.4170483021683367
+  },
+  "majority_reference": {
+    "fit": "training majority class only",
+    "metrics": {
+      "train": {
+        "rows": 1605,
+        "accuracy": 0.5190031152647975,
+        "macro_f1": 0.3416735028712059,
+        "confusion_matrix": [
+          [
+            0,
+            772
+          ],
+          [
+            0,
+            833
+          ]
+        ],
+        "confusion_matrix_order": [
+          "Low",
+          "High"
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 772.0
+          },
+          "High": {
+            "precision": 0.5190031152647975,
+            "recall": 1.0,
+            "f1-score": 0.6833470057424118,
+            "support": 833.0
+          },
+          "accuracy": 0.5190031152647975,
+          "macro avg": {
+            "precision": 0.25950155763239874,
+            "recall": 0.5,
+            "f1-score": 0.3416735028712059,
+            "support": 1605.0
+          },
+          "weighted avg": {
+            "precision": 0.26936423365456463,
+            "recall": 0.5190031152647975,
+            "f1-score": 0.3546592247871832,
+            "support": 1605.0
+          }
+        },
+        "roc_auc": 0.5,
+        "brier_score": 0.24963888161023282,
+        "log_loss": 0.6924247698045479
+      },
+      "validation": {
+        "rows": 528,
+        "accuracy": 0.4753787878787879,
+        "macro_f1": 0.32220795892169446,
+        "confusion_matrix": [
+          [
+            0,
+            277
+          ],
+          [
+            0,
+            251
+          ]
+        ],
+        "confusion_matrix_order": [
+          "Low",
+          "High"
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 277.0
+          },
+          "High": {
+            "precision": 0.4753787878787879,
+            "recall": 1.0,
+            "f1-score": 0.6444159178433889,
+            "support": 251.0
+          },
+          "accuracy": 0.4753787878787879,
+          "macro avg": {
+            "precision": 0.23768939393939395,
+            "recall": 0.5,
+            "f1-score": 0.32220795892169446,
+            "support": 528.0
+          },
+          "weighted avg": {
+            "precision": 0.2259849919651056,
+            "recall": 0.4753787878787879,
+            "f1-score": 0.30634165791418677,
+            "support": 528.0
+          }
+        },
+        "roc_auc": 0.5,
+        "brier_score": 0.25129687785356397,
+        "log_loss": 0.6957423602975623
+      },
+      "test": {
+        "rows": 534,
+        "accuracy": 0.4606741573033708,
+        "macro_f1": 0.3153846153846154,
+        "confusion_matrix": [
+          [
+            0,
+            288
+          ],
+          [
+            0,
+            246
+          ]
+        ],
+        "confusion_matrix_order": [
+          "Low",
+          "High"
+        ],
+        "classification_report": {
+          "Low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 288.0
+          },
+          "High": {
+            "precision": 0.4606741573033708,
+            "recall": 1.0,
+            "f1-score": 0.6307692307692307,
+            "support": 246.0
+          },
+          "accuracy": 0.4606741573033708,
+          "macro avg": {
+            "precision": 0.2303370786516854,
+            "recall": 0.5,
+            "f1-score": 0.3153846153846154,
+            "support": 534.0
+          },
+          "weighted avg": {
+            "precision": 0.21222067920717083,
+            "recall": 0.4606741573033708,
+            "f1-score": 0.29057908383751074,
+            "support": 534.0
+          }
+        },
+        "roc_auc": 0.5,
+        "brier_score": 0.2518557454330659,
+        "log_loss": 0.6968606341031072
+      }
+    }
+  },
+  "test_block_aggregated": {
+    "rows": 15,
+    "accuracy": 0.6,
+    "macro_f1": 0.5833333333333333,
+    "confusion_matrix": [
+      [
+        6,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "confusion_matrix_order": [
+      "Low",
+      "High"
+    ],
+    "classification_report": {
+      "Low": {
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1-score": 0.6666666666666666,
+        "support": 8.0
+      },
+      "High": {
+        "precision": 0.6,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.5,
+        "support": 7.0
+      },
+      "accuracy": 0.6,
+      "macro avg": {
+        "precision": 0.6,
+        "recall": 0.5892857142857143,
+        "f1-score": 0.5833333333333333,
+        "support": 15.0
+      },
+      "weighted avg": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1-score": 0.5888888888888888,
+        "support": 15.0
+      }
+    },
+    "roc_auc": 0.49999999999999994,
+    "brier_score": 0.27995835545780706,
+    "log_loss": 0.7597900313263455
+  },
+  "cpu_latency": {
+    "device": "cpu",
+    "batch_size": 1,
+    "threads": 1,
+    "warmup_requests_per_scope": 100,
+    "measured_requests_per_scope": 1000,
+    "excluded": "disk I/O, CSV parsing, schema validation and DataFrame row selection",
+    "forward_ms": {
+      "median": 0.01525,
+      "p95": 0.016792
+    },
+    "preprocessing_and_forward_ms": {
+      "median": 4.01975,
+      "p95": 4.3592202
+    }
+  },
+  "storage": {
+    "files_bytes": {
+      "baseline_fp32.pt": 8900,
+      "preprocessor.joblib": 6760,
+      "feature_schema.json": 586,
+      "label_policy.json": 1209
+    },
+    "deployable_total_bytes": 17455,
+    "raw_fp32_parameter_bytes": 4552,
+    "runtime_included": false
+  },
+  "targets": {
+    "preliminary_macro_f1": 0.75,
+    "macro_f1_met": false,
+    "latency_ms": 50,
+    "latency_met": true,
+    "artifact_bytes": 5000000,
+    "artifact_size_met": true
+  },
+  "limitations": [
+    "25 participants, one fixed 15/5/5 participant split and one model seed",
+    "75 block-level self-reports propagated to correlated minutes; minutes are not independent labels",
+    "Low/High are relative to the training-block RSME median, not a medical threshold",
+    "Substantial physiological missingness is imputed using training medians",
+    "Softmax percentages are uncalibrated probability estimates",
+    "No INT8 comparison or real-time sensor integration at this milestone"
+  ]
+}

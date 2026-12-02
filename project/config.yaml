@@ -1,0 +1,31 @@
+seed: 42
+data:
+  raw: data/raw
+  expected_participants: 25
+  conditions: [N, I, T]
+split:
+  test_fraction: 0.2
+  validation_fraction: 0.2
+label:
+  source: MentalEffort
+  rule: training_block_median
+  ties: high
+preprocessing:
+  lower_quantile: 0.01
+  upper_quantile: 0.99
+training:
+  hidden_sizes: [32, 16]
+  batch_size: 64
+  max_epochs: 150
+  patience: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  threads: 1
+  decision_threshold: 0.5
+benchmark:
+  warmup: 100
+  requests: 1000
+targets:
+  macro_f1: 0.75
+  latency_ms: 50
+  artifact_bytes: 5000000
