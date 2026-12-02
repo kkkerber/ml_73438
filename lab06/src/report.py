@@ -28,13 +28,13 @@ def table(frame, formats=None):
 
 
 def main():
-    expected = [name for name, _ in jobs(load_config(REPO / 'lab06/config.yaml'))]
+    expected = [name for name, _ in jobs(load_config(REPO / 'lab06/src/config.yaml'))]
     missing = [name for name in expected if not (R / 'runs' / name / 'summary.json').exists()]
     if missing:
         raise RuntimeError(f'Incomplete experiments: {missing}')
     summaries = {name: json.loads((R / 'runs' / name / 'summary.json').read_text()) for name in expected}
     client = MlflowClient((R / 'mlruns').as_uri())
-    for name, c in jobs(load_config(REPO / 'lab06/config.yaml')):
+    for name, c in jobs(load_config(REPO / 'lab06/src/config.yaml')):
         run_id = summaries[name]['run_id']
         tracked = client.get_run(run_id)
         assert tracked.info.status == 'FINISHED', (name, tracked.info.status)
@@ -42,7 +42,7 @@ def main():
         assert steps == list(range(1, c['training']['epochs'] + 1)), (name, steps)
         artifacts = {Path(a.path).name for a in client.list_artifacts(run_id, name)}
         assert {'config.yaml', 'history.csv', 'last.pt', 'summary.json', 'environment.json'} <= artifacts, name
-    train, val, test = make_data(load_config(REPO / 'lab06/config.yaml'))
+    train, val, test = make_data(load_config(REPO / 'lab06/src/config.yaml'))
     tensors = {'train_source_images': train.dataset.data.numpy(),
                'train_source_labels': train.dataset.targets.numpy(),
                'test_images': test.data.numpy(), 'test_labels': test.targets.numpy(),

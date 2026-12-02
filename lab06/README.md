@@ -19,14 +19,14 @@ The runner executes studies serially in fresh processes and skips completed runs
 .venv/bin/python -c "from torchvision.datasets import FashionMNIST; FashionMNIST('data', train=True, download=True); FashionMNIST('data', train=False, download=True)"
 ```
 
-Each run receives a single resolved YAML config in `configs/`. `config.yaml` is the default base. CPU is explicit: this host has no usable CUDA/MPS backend. Running the studies requires normal local process/shared-memory access for OpenMP and DataLoader workers. A restricted sandbox can prevent this; no remote tracking server or credentials are required.
+Each run receives a single resolved YAML config in `results/configs/`. `src/config.yaml` is the default base. CPU is explicit: this host has no usable CUDA/MPS backend. Running the studies requires normal local process/shared-memory access for OpenMP and DataLoader workers. A restricted sandbox can prevent this; no remote tracking server or credentials are required.
 
 ## Single run and recovery
 
 ```bash
-.venv/bin/python lab06/src/train.py --config lab06/config.yaml --name custom
-.venv/bin/python lab06/src/train.py --config lab06/config.yaml --name recovery_demo --stop-after 3
-.venv/bin/python lab06/src/train.py --config lab06/config.yaml --name recovery_demo --resume lab06/results/runs/recovery_demo/last.pt
+.venv/bin/python lab06/src/train.py --config lab06/src/config.yaml --name custom
+.venv/bin/python lab06/src/train.py --config lab06/src/config.yaml --name recovery_demo --stop-after 3
+.venv/bin/python lab06/src/train.py --config lab06/src/config.yaml --name recovery_demo --resume lab06/results/runs/recovery_demo/last.pt
 ```
 
 The total epoch budget stays 5 for both recovery calls, so scheduler state and epoch count are consistent. Recovery is at epoch boundaries and exact recovery is verified for num_workers=0. Persistent worker-process RNG/iterator state is not restored; do not assume exact continuation for worker>0 or add random transforms without extending checkpoint handling. Only load trusted local checkpoints: PyTorch checkpoints include pickled RNG state.

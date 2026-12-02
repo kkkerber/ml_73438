@@ -1,0 +1,16 @@
+method,target_percent,test_accuracy_percent
+global,0.0,90.67
+global,25.0,90.71000000000001
+global,50.0,90.53999999999999
+global,75.0,90.27
+global,90.0,89.99000000000001
+global,95.0,89.03
+layerwise,0.0,90.67
+layerwise,25.0,90.5
+layerwise,50.0,90.13
+layerwise,75.0,88.69
+layerwise,90.0,78.85
+layerwise,95.0,71.77
+structured,10.0,90.49000000000001
+structured,25.0,90.14
+structured,50.0,89.12

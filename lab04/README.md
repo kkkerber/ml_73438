@@ -23,7 +23,7 @@ The second command executes the entire experiment. Paths are resolved relative t
 - `src/label_quality.py`: conflicting-label audit and seeded 50-row sample.
 - `src/reporting.py`: hashes, run configuration, fitted parameters and report.
 - `src/tests/`: behavior checks for leakage and serialization.
-- `config.yaml`: reproducible experiment settings.
+- `src/config.yaml`: reproducible experiment settings.
 - `results/problem_definition.md`, `results/data_card.md`, `results/report.md`: written evidence.
 - `results/`: generated reports, models, CSVs and logs.
 

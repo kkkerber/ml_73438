@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "config.yaml")
+    parser.add_argument("--config", type=Path, default=ROOT / "src" / "config.yaml")
     args = parser.parse_args()
     config = yaml.safe_load(args.config.read_text())
     results = ROOT / "results"

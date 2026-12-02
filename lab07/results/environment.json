@@ -1,0 +1,21 @@
+{
+  "python": "3.11.8",
+  "torch": "2.3.1",
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processor": "arm",
+  "cpu_count": 8,
+  "threads": 4,
+  "device": "cpu",
+  "cuda_available": false,
+  "mps_available": false,
+  "energy_measurement": "Unavailable; 10/20/40 W sensitivity estimates only",
+  "packages": {
+    "torch": "2.3.1",
+    "torchvision": "0.18.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "matplotlib": "3.9.0"
+  }
+}

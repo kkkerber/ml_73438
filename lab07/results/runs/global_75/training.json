@@ -1,0 +1,6 @@
+{
+  "training_seconds": 47.675459541991586,
+  "best_epoch": 3,
+  "initial_val_accuracy": 0.8954,
+  "best_val_accuracy": 0.9078
+}

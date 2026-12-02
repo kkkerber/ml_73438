@@ -301,7 +301,7 @@ def run(c, name, resume=None, stop_after=None, profile=False):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--config', default='lab06/config.yaml')
+    p.add_argument('--config', default=str(REPO / 'lab06/src/config.yaml'))
     p.add_argument('--name', default='baseline')
     p.add_argument('--resume')
     p.add_argument('--stop-after', type=int)

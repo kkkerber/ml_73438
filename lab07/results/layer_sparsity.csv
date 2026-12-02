@@ -1,0 +1,69 @@
+name,layer,shape,weights,zeros,sparsity
+baseline,conv1.weight,"[16, 1, 3, 3]",144,0,0.0
+baseline,conv2.weight,"[32, 16, 3, 3]",4608,0,0.0
+baseline,fc1.weight,"[640, 1568]",1003520,0,0.0
+baseline,fc2.weight,"[10, 640]",6400,0,0.0
+unpruned_finetuned,conv1.weight,"[16, 1, 3, 3]",144,0,0.0
+unpruned_finetuned,conv2.weight,"[32, 16, 3, 3]",4608,0,0.0
+unpruned_finetuned,fc1.weight,"[640, 1568]",1003520,0,0.0
+unpruned_finetuned,fc2.weight,"[10, 640]",6400,0,0.0
+global_25,conv1.weight,"[16, 1, 3, 3]",144,3,0.02083333395421505
+global_25,conv2.weight,"[32, 16, 3, 3]",4608,368,0.0798611119389534
+global_25,fc1.weight,"[640, 1568]",1003520,252330,0.25144490599632263
+global_25,fc2.weight,"[10, 640]",6400,967,0.1510937511920929
+global_50,conv1.weight,"[16, 1, 3, 3]",144,5,0.0347222238779068
+global_50,conv2.weight,"[32, 16, 3, 3]",4608,749,0.1625434011220932
+global_50,fc1.weight,"[640, 1568]",1003520,504615,0.5028449892997742
+global_50,fc2.weight,"[10, 640]",6400,1967,0.3073437511920929
+global_75,conv1.weight,"[16, 1, 3, 3]",144,7,0.0486111119389534
+global_75,conv2.weight,"[32, 16, 3, 3]",4608,1233,0.267578125
+global_75,fc1.weight,"[640, 1568]",1003520,756522,0.7538684010505676
+global_75,fc2.weight,"[10, 640]",6400,3242,0.5065624713897705
+global_90,conv1.weight,"[16, 1, 3, 3]",144,14,0.0972222238779068
+global_90,conv2.weight,"[32, 16, 3, 3]",4608,1807,0.3921440839767456
+global_90,fc1.weight,"[640, 1568]",1003520,906871,0.9036900401115417
+global_90,fc2.weight,"[10, 640]",6400,4513,0.7051562666893005
+global_95,conv1.weight,"[16, 1, 3, 3]",144,18,0.125
+global_95,conv2.weight,"[32, 16, 3, 3]",4608,2286,0.49609375
+global_95,fc1.weight,"[640, 1568]",1003520,956403,0.9530482888221741
+global_95,fc2.weight,"[10, 640]",6400,5231,0.8173437714576721
+layerwise_25,conv1.weight,"[16, 1, 3, 3]",144,36,0.25
+layerwise_25,conv2.weight,"[32, 16, 3, 3]",4608,1152,0.25
+layerwise_25,fc1.weight,"[640, 1568]",1003520,250880,0.25
+layerwise_25,fc2.weight,"[10, 640]",6400,1600,0.25
+layerwise_50,conv1.weight,"[16, 1, 3, 3]",144,72,0.5
+layerwise_50,conv2.weight,"[32, 16, 3, 3]",4608,2304,0.5
+layerwise_50,fc1.weight,"[640, 1568]",1003520,501760,0.5
+layerwise_50,fc2.weight,"[10, 640]",6400,3200,0.5
+layerwise_75,conv1.weight,"[16, 1, 3, 3]",144,108,0.75
+layerwise_75,conv2.weight,"[32, 16, 3, 3]",4608,3456,0.75
+layerwise_75,fc1.weight,"[640, 1568]",1003520,752640,0.75
+layerwise_75,fc2.weight,"[10, 640]",6400,4800,0.75
+layerwise_90,conv1.weight,"[16, 1, 3, 3]",144,130,0.9027777910232544
+layerwise_90,conv2.weight,"[32, 16, 3, 3]",4608,4147,0.8999565839767456
+layerwise_90,fc1.weight,"[640, 1568]",1003520,903168,0.8999999761581421
+layerwise_90,fc2.weight,"[10, 640]",6400,5760,0.8999999761581421
+layerwise_95,conv1.weight,"[16, 1, 3, 3]",144,137,0.9513888955116272
+layerwise_95,conv2.weight,"[32, 16, 3, 3]",4608,4378,0.9500868320465088
+layerwise_95,fc1.weight,"[640, 1568]",1003520,953344,0.949999988079071
+layerwise_95,fc2.weight,"[10, 640]",6400,6080,0.949999988079071
+structured_10,conv1.weight,"[14, 1, 3, 3]",126,0,0.0
+structured_10,conv2.weight,"[29, 14, 3, 3]",3654,0,0.0
+structured_10,fc1.weight,"[640, 1421]",909440,0,0.0
+structured_10,fc2.weight,"[10, 640]",6400,0,0.0
+structured_25,conv1.weight,"[12, 1, 3, 3]",108,0,0.0
+structured_25,conv2.weight,"[24, 12, 3, 3]",2592,0,0.0
+structured_25,fc1.weight,"[640, 1176]",752640,0,0.0
+structured_25,fc2.weight,"[10, 640]",6400,0,0.0
+structured_50,conv1.weight,"[8, 1, 3, 3]",72,0,0.0
+structured_50,conv2.weight,"[16, 8, 3, 3]",1152,0,0.0
+structured_50,fc1.weight,"[640, 784]",501760,0,0.0
+structured_50,fc2.weight,"[10, 640]",6400,0,0.0
+student_plain,conv1.weight,"[8, 1, 3, 3]",72,0,0.0
+student_plain,conv2.weight,"[16, 8, 3, 3]",1152,0,0.0
+student_plain,fc1.weight,"[120, 784]",94080,0,0.0
+student_plain,fc2.weight,"[10, 120]",1200,0,0.0
+student_distilled,conv1.weight,"[8, 1, 3, 3]",72,0,0.0
+student_distilled,conv2.weight,"[16, 8, 3, 3]",1152,0,0.0
+student_distilled,fc1.weight,"[120, 784]",94080,0,0.0
+student_distilled,fc2.weight,"[10, 120]",1200,0,0.0

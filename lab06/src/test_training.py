@@ -17,7 +17,7 @@ class TrainingTests(unittest.TestCase):
         torch.set_num_threads(2)
         seed_all(42)
         self.data = TensorDataset(torch.randn(69, 1, 28, 28), torch.randint(0, 10, (69,)))
-        self.c = load_config(REPO / 'lab06/config.yaml')
+        self.c = load_config(REPO / 'lab06/src/config.yaml')
 
     def test_accumulation_including_short_final_window(self):
         first = CNN()

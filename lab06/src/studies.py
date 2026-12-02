@@ -36,11 +36,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--only', nargs='*')
     args = p.parse_args()
-    base = load_config(REPO / 'lab06/config.yaml')
+    base = load_config(REPO / 'lab06/src/config.yaml')
     for name, c in jobs(base):
         if args.only and name not in args.only:
             continue
-        config = REPO / f'lab06/configs/{name}.yaml'
+        config = REPO / f'lab06/results/configs/{name}.yaml'
+        config.parent.mkdir(parents=True, exist_ok=True)
         config.write_text(yaml.safe_dump(c, sort_keys=False))
         out = RESULTS / 'runs' / name
         if (out / 'summary.json').exists():
