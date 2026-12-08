@@ -48,7 +48,7 @@ def offline():
 
 def write_csv(path, rows):
     with path.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -119,6 +119,9 @@ def main():
                     topology='Server and Locust on the same host, separate processes, loopback HTTP',
                     workload='Closed loop, no think time, 32 rotating fixed Fashion-MNIST images',
                     percentiles='Locust rounded histogram; includes HTTP, serialization and queuing',
+                    summary_source='Last periodic CSV snapshot after warmup, before final request draining',
+                    load_generator_cpu_warning_users=[n for n in (1, 10, 50, 100)
+                        if 'CPU usage above 90%' in (OUT / 'load' / f'users_{n}.log').read_text()],
                     lab09_comparison='UNAVAILABLE: Lab 9 not done; offline.csv is a new local baseline')
     (OUT / 'benchmark_environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
 

@@ -4,8 +4,8 @@
   "selection": "Highest saved Lab 7 validation accuracy; no test-set model selection",
   "validation_accuracy": 0.9082,
   "lab07_test_accuracy": 0.905,
-  "regression_threshold": 1.0,
-  "threshold_status": "INTENTIONAL CI FAILURE DEMO: impossible 100% threshold; restored in next commit",
+  "regression_threshold": 0.885,
+  "threshold_status": "PROVISIONAL: Lab 8 unavailable; replace with Lab 8 accuracy minus 0.02",
   "normalization": "(pixel/255 - 0.5)/0.5",
   "input_range": [
     -1,

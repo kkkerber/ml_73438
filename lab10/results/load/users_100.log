@@ -1,0 +1,20 @@
+[2026-12-08 19:40:14,311] MacBook-Air-Valeria-3/INFO/locust.main: Run time limit set to 33 seconds
+[2026-12-08 19:40:14,311] MacBook-Air-Valeria-3/INFO/locust.main: Starting Locust 2.28.0
+[2026-12-08 19:40:14,315] MacBook-Air-Valeria-3/INFO/locust.runners: Ramping to 100 users at a rate of 100.00 per second
+[2026-12-08 19:40:14,323] MacBook-Air-Valeria-3/INFO/locust.runners: All users spawned: {"Predictor": 100} (100 total users)
+[2026-12-08 19:40:19,322] MacBook-Air-Valeria-3/WARNING/root: CPU usage above 90%! This may constrain your throughput and may even give inconsistent response time measurements! See https://docs.locust.io/en/stable/running-distributed.html for how to distribute the load over multiple CPU cores or machines
+[2026-12-08 19:40:46,977] MacBook-Air-Valeria-3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-08 19:40:47,126] MacBook-Air-Valeria-3/WARNING/locust.runners: CPU usage was too high at some point during the test! See https://docs.locust.io/en/stable/running-distributed.html for how to distribute the load over multiple CPU cores or machines
+[2026-12-08 19:40:47,127] MacBook-Air-Valeria-3/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                       23807     0(0.00%) |    104      28     395     99 |  801.31        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     23807     0(0.00%) |    104      28     395     99 |  801.31        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                               99    110    120    130    150    170    200    240    350    360    400  23807
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             99    110    120    130    150    170    200    240    350    360    400  23807

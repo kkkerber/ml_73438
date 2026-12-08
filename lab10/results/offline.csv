@@ -1,0 +1,3 @@
+mode,samples,p50_ms,p95_ms,p99_ms
+forward_only,2000,0.214875,0.2233434,0.25246383
+preprocess_and_probabilities,2000,0.231917,0.24372145,0.27075916

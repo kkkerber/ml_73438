@@ -1,0 +1,6 @@
+2026-12-08T18:41:21.0982173Z _________________________ test_regression_1000_images __________________________
+2026-12-08T18:41:21.0982854Z     def test_regression_1000_images():
+2026-12-08T18:41:21.0983922Z E       AssertionError: accuracy=0.9100 < threshold=1.0000
+2026-12-08T18:41:21.1015661Z FAILED lab10/tests/test_service.py::test_regression_1000_images - AssertionError: accuracy=0.9100 < threshold=1.0000
+2026-12-08T18:41:21.1016292Z 1 failed, 27 passed, 2 warnings in 3.75s
+2026-12-08T18:41:21.5775568Z ##[error]Process completed with exit code 1.

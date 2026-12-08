@@ -81,7 +81,8 @@ Each run lasts 33 seconds including spawning; statistics reset 3 seconds after
 all users spawn. Each user issues one request at a time without think time,
 rotating through 32 real test images. Raw Locust CSVs and logs are retained under
 `results/load/`. p50/p95/p99 are Locust histogram estimates in milliseconds.
-`results/load_test.csv` contains the summary and `benchmark_environment.json`
+`results/load_test.csv` contains the last periodic CSV snapshot after warmup
+(final console totals may include additional drained requests) and `benchmark_environment.json`
 records the setup. Increase `--seconds` for longer measurements.
 
 **Lab 9 is not available.** `results/offline.csv` is a new local baseline, not a
@@ -90,7 +91,9 @@ list conversion separately. The API also pays JSON, HTTP, thread-pool and queue
 costs. Client and server share the same host, so the load generator competes for
 CPU. The user count is closed-loop concurrency, not a guaranteed number of
 simultaneous PyTorch calls. These short runs demonstrate behavior, not production
-capacity or an SLO guarantee.
+capacity or an SLO guarantee. Locust reported >90% client CPU at 10, 50 and
+100 users in the recorded run; these levels are limited by the load generator
+as well as the shared host. See the report for the full limitation.
 
 ## 5. Continuous integration
 

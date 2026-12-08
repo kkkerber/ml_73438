@@ -1,0 +1,16 @@
+{
+  "branch": "codex/lab10-deployment-20261208",
+  "default_branch_modified": false,
+  "failure": {
+    "commit": "f391723811bda4052d02b6ec291cee3ed90c0927",
+    "run_id": 48133073578,
+    "url": "https://github.com/kkkerber/ml_73438/actions/runs/48133073578",
+    "conclusion": "failure",
+    "reason": "Deliberate regression threshold 1.0; actual API accuracy 0.9100",
+    "passed": 27,
+    "failed": 1
+  },
+  "success": {
+    "status": "pending; restored threshold 0.885 will be pushed next"
+  }
+}
