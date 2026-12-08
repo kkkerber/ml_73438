@@ -1,0 +1,32 @@
+{
+  "artifact": "lab07/results/runs/layerwise_25/model.pt",
+  "sha256": "190bade132e54b3e2f84ab355e9c9acd115595ac6580d0ab74c1812d4277ce5d",
+  "selection": "Highest saved Lab 7 validation accuracy; no test-set model selection",
+  "validation_accuracy": 0.9082,
+  "lab07_test_accuracy": 0.905,
+  "regression_threshold": 1.0,
+  "threshold_status": "INTENTIONAL CI FAILURE DEMO: impossible 100% threshold; restored in next commit",
+  "normalization": "(pixel/255 - 0.5)/0.5",
+  "input_range": [
+    -1,
+    1
+  ],
+  "input_shape": [
+    28,
+    28
+  ],
+  "input_dtype": "float32",
+  "output": "10 softmax probabilities in Fashion-MNIST label order",
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ]
+}

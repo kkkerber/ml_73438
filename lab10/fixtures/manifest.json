@@ -1,0 +1,7 @@
+{
+  "dataset": "Fashion-MNIST official test split",
+  "seed": 73438,
+  "samples": 1000,
+  "sampling": "default_rng(seed).permutation(10000)[:1000], fixed before regression evaluation",
+  "sha256": "9480f7e6b5109486b3ac9056c2eb61b160cb3794324cab187cc8b6e4ec4d2c4e"
+}
